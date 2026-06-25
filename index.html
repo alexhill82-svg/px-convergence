@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Penwarne Convergence Strategy — Interactive Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Brand tokens mirrored from www.penwarne.com */
+    --navy:#0B1D3A; --navy-90:#152844; --ink:#07152b; --gold:#C2A24E; --gold-deep:#9E7B2F; --teal:#3FA6B8; --blue:#2560AD;
+    --cream:#F4F1EA; --cream-dim:#cdd4dd; --muted:#8aa0bb; --line:#1c3354;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#07152b;font-family:var(--sans);overflow:hidden}
+
+  /* ---------- WhatsApp/standalone qualification gate ---------- */
+  #gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;
+    background:radial-gradient(120% 120% at 50% 0%,#11294a 0%,#0B1D3A 45%,#07152b 100%)}
+  #gate .card{width:min(640px,94vw);border:1px solid var(--line);border-radius:12px;background:rgba(8,20,38,.6);padding:44px 46px 34px;text-align:center}
+  #gate .glabel{font-family:var(--mono);letter-spacing:.26em;font-size:10px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+  #gate h1{font-size:36px;line-height:1.12;font-weight:600}
+  #gate p{font-size:13px;color:var(--cream-dim);line-height:1.7;margin-top:18px;text-align:left}
+  #gate .attest{font-size:12.5px;color:var(--cream-dim);line-height:1.65;margin:22px 0 4px;text-align:left;border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+  #gate .gbtns{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  #gate .gbtns button{font-family:var(--sans);letter-spacing:.1em;font-size:11px;text-transform:uppercase;padding:14px 26px;border-radius:5px;cursor:pointer;border:1px solid var(--line)}
+  #gate #gyes{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+  #gate #gno{background:none;color:var(--muted)}
+  #gate .gdisc{font-family:var(--mono);font-size:8.5px;color:#566f8d;line-height:1.65;margin-top:24px;text-align:left;border-top:1px solid #122b4a;padding-top:16px}
+
+  /* ---------- Stage ---------- */
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 120% at 50% 0%,#11294a 0%,#0B1D3A 45%,#07152b 100%)}
+  .frame{position:relative;width:min(96vw,1280px);height:min(88vh,720px)}
+  .scene{position:absolute;inset:0;padding:30px 50px 42px;display:none;grid-template-rows:auto 1fr auto}
+  .scene.active{display:grid}
+  .rail{font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;gap:14px;
+    letter-spacing:.22em;font-size:10px;color:#7d93ad;text-transform:uppercase}
+  .px{display:block;width:54px;height:26px;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKcAAABQCAYAAAB8gWVNAAAvgElEQVR42u2dd5xcVfn/3+ece6fPzu4mkARJIICIXfyiKIpSpPgDRaQp+oUg0ntogpQQpCYgvYMIFlCqiCLgl6KCdESQGmpCSdud3ZndKfec8/vjnHtnNgRINm35fnNer33t7pQ7d+59zlM+z+d5HpEfv5Fl5Vq5RuCSKy/ByrVSOFeulWulcK5cK4Vz5Vq5VgrnyvV/dQVLegAhBAgBDCfoF/63/YDnF3zNgo9/0HGGc2bCfTd/XGMs1tr3uxBIIZbqzRFCgLVoY5a7YCgpQYCxFoHwVza+1gtec9H237ufi++LaLtv1n7A9Vxi4RSCZrOJbkYLCIxYqoKybJbwp2kX+r2MNhgdue8hFZlshlQqXKiwCCFoNho0G02EkAvZYDY5rvvTDvms1jkId3P9a4zWECgK+VxyQ5f5VRFuU/ZVqqANQRBgsUMEa4FLhbXu3IRo/47vvgTxcbTWqMBd0/f7TsMWTiklA5Uq2221KQfutTP1WhMVyAV20QLL2oU+Lto1TtvJ2vfQpYurZxd8Lr6qQgi3g43xFqD1xnqtzvxymVfemsNTTz3HAw8/ydvvzINAUijkEAiMf1+93uDYA3/EV770GSr9g4RBAEJgrXHXw3+W1hprLVJKhMAJuWXI80IIjDUYK5g9p5e77/sHf7j7flKpECnlMhVQKSVaRwwO1Nhuy03YZutNGdVVQpsIrEBIgZQCEBitEVIm1yAIFMZYokgThu5vG2tga9HaILAYHZHJ5ejrG+TYk8/hnZ55hEGw0O8VLMkO082ITTb+AptusuH/ev/n1ddm8dd7H+Lm2/6Hv9z/TwxQyOeSi3rnfQ9w1ORJ5HKZpfq5++39Xa66+mb2/8lpiHQq2VBL3b9TimqtRkaFXHj6sfxot++SSiuMBSlAa4iNgvXWWomhhttokCrWpKCcZ0BTgzM2hnQoeevtfvY77ATemT+PMAze8/uI4WaIpJT091e5/vLT2WG7zYm0QakPR3zVbobiHS78JbbJ1XZ/CyuQElLpING/t//pPqZOu4yHn3iaQqmIUoryvPlsvcXXuelXZ2OsASOScDO5ecbdaARYs6CFsC3BE05DGmtR0lLM5Tjp9MuZctp5lEZ1EUV66QpmoCiX+5kwbgxXnDuVLTb/Ir3lClpbVCCRQhBFBgEIKdDaIIVEBQpjNFhnBQROu2L9NRXuqurI0Ig0q4wucd+DjzNpv+OYOfNNCqXi+240lSqNnzKcMMZaS6gERx80iXHjVkUKgVIKKeWI/1HerEqBO28pkMI/L/yPFCghkNK5KjrSNCODtbDeehPZdaf/x2CtwT/++QRCCgrFIk8//Sx95QG222YTjPY+mIzNuvLui0XFjymBEBIhBEoq93r/vJTKvQ5FLWqw6Vc34IXnX+XxJ58hl89jlkKQJIRAKUlfTx9f/9J/cf1V09jwi5+k3F9FqQClFIEKnBsineaUUhAEQeKK4H1OpSRKSYw1hGGQBEfWCsJAMnp0kSuv+QN7H3oC8/v6KBQLH/gdhiecQhBpzapdXRy6364UinmnZZZytLrsNKf1mjMWvlh9icRmCSkT91cIpzGk1wS1epMgJdhmy40Zv9pHuP2u+4i0plAscP8/HqEjX2Ljr3yORrPpfC4E1pJE89ZrSZFE5M4SIUAmAZXAGIuSEglIYdhk4y9yz98e5fVZb5HJpJfIvCslMcZSKfezxw935NpLT2XVMZ30lKtIIbzgCLCCyBh3Dfy5KqmwFowx7poIt8m0NgivRVWgsMaSTgdkcxl+Nu0yjphyNlYIMunUIiEQcrg7LmpGdI/uoqu705ukD5cPGW+klqACwnpJtFgTC68YEoFaawkDBVowMFBnjx9uyzUXnYK00IiaFDqLHH3y2dxwy1/JZzNETYOwOgmARByVGwPWYrRJAiQAY43X8E6rWetMaLMJY8Z088tLf8aoUol6ve6Dk+EIpqJSGcBow7mnHMfl5x2PUIZqtUEmnUL4DeuCM43AJkJojHUIjdYEgXrXdbRY594ZyOXSVKt1frTvcZx42kXk81nCQC0yNDY84QS0Nnxk1CjS6RTGLiwcHtmC2a7lnexZLAasM93GGowxGG181A3GxqbKRdxBoBio1thxu835+SlHURuooaQkCAP2m3wyjz3xPPl8CqOtEzJJIvBKKYRUKKXQRhNpndzkqBlhjEFH2t9wsMLSU67yqfXW5qKzjwMzFFFcdP8yoK+vnw0++0n+/LuLOPiAnahWq0SRIQidWXYCplAKpMRdF+HOLQic+XaBj6HZjJzfiSWVCpBKYIwmnQl45dU32WG3w7j2d7fR0VUC63DTZZshcpEE48aOdjfNvDcONlLN+rsgdyESh975nd6MS/e4A9lBeN/UCbi72dXBQfaatD377rYT5bk95HJZ5vX3s+fBU+jvHyBMp7yr0AqSWqCabfNz3Y1XgfTnIpHKaVUlFZlUmv5KjR2/vRkH/GhXKvN7UUGwyBtSSkl5fg9f/eLnuOW35/H1r6xPX5/zL6VSSWCohEyMhRDSxRLeDcHHFkHgfNEwDJFt/xtt6eos8vIrM9nu+wfx94cepzSqy8Foi4l9Dz+8tobVx49b6pmZFRa+IxI91LqIrcecU92y8AmWLgxCQr2hOX3KoWz+9S8zf14PXZ0d/OvpZzn06OkexbDYCDBucxhjMMYD+v4jHA4K1jqsU3hhMcb61xhCJRgYaHLiMfvyzS03o9xbJgjUB/qXWmv6+6vs+YPv8ofrz6ejmKO3XEVJhdYGG5+PdppTa3eOzleWRNoSaY3WzqJYY9x1sDGwHtFoNunqKnLHXQ+yzY77M2Pmm5Q6i0RRNDzcdZh3ExCsPWH1hQPcHza/s6XEsLYtxYZJ9p2x1j/fgqHc+yVKhmijyXdkuOTc41lj9dXor1Tp7O7kF7++kanTLiOXSaObGmlc8CMS+MgbIqsxzqtwwmhdEGZxkJIxBovACIHFkEorLj3neNZbeyL91YH3hPGCQFGpDpIJU/zq/FO55NwphCrAaE2YCrDCmef4/S4ec66HEBIhBcY6H1yisH5zWeIkg/Xge5NiIc+Nt97Dzj8+kjfmzCGfyy4R7LXYwilwjn0mm2HtNcclSbfhas/EkV5OP05jtX6cuYlNvRiy2WLfM47s4wetv1nG3xyH+woGBmqss9Z4rj7/ZLJK0Wg06Ojq5KTTL+Ha3/6RQkeGehT599oEL27HjltZVfcZ/uTwzgVGO03baESM/8gqXH3RKXTl89Qb0ZBjCSGQSlKeX+bja63Jn6+7mB/sujX91QEfhbvjGmsIwsDh1N4XVt5tiZpNtI58itI4t8R751GzSRRFNJsNlJLkcyWmnX0l39/rCCJtyGUyaL1keKwchrrBGEsul6V7dGkJc+k2CU6W14/z61TyE4YhSjoz2oyaWN1GcfCvt15lam/KpAfJYwjF+pRIKggZHKixydf/i2knH8ngQA0hIZvLcvAxZ/DgI09TLDptopTzFY02nmihWjCW9+tsnMcXAm2MDzzcOYVBQKUyyIZf+ASXnX0SeHPbSoUa+st9fH+Hb/LXWy5nww0/wbyefpRQCOE2WBRpn7LUyWc1G00ajabPfwdgBc1GlGC07vUWqQK0tuQKOcCw98EncMwp55POZgmUXCpklcXOEAkhaDSbjB09msfv+Q2jRpWGapbFEExrLX29VQYbdU+YsO/pRMR/2Nj38yqmfVtYaxniLrYcw3f5Hg4qsmQyabLZLJl0KvmQRkOjvFBa23qr9qSMmIQ1hLPhX2gszsRnMxww+TQuuvK3dK/STblSZY1xY7nnlitYfcIYarW6wzItKClaLB0fzcc4ovDZJOvNvGjnIgiIIk1HIcspZ13FcT87l46uEjrSBFJw+L4/4Lij9qUeRTSbOrF6scm2xvq/3elro7HGRepaa5QMnEn36EQMmjufuEFXZwcvzJjFngf8lH88/CTFjuIisY2WmXBKKakODvKFT67H3/5ydZIbXVzhtNYghGTXHx/LX+/7J8ViDq3NAnf8/SPtBT9zwYtiE8l6N5YQA+HZbJZ8Nss6E8bx1a98np2235Ixq4ym0WgmRIt442ibgJ0tB6BdehEY74NJaYkamm12PoT7H36U7s5O5vf08rUN1uf2Gy4gzCqaDeEFvYX2C3+NjTXOrPvH4u9irXMh4o0nhKSpIzryWXbf+wSuufE2giDgO1tuwu+vnUa5r5rgpo7258B1pVRL00qHu8anIZUD1GNSijYua2WxGG9ZOks57r33UfY87CRefn0mpVJxqadVF1s4lZL09VXYcdvN+P0vzxqmYIIQlmYz4stb78FjTzxNJpd1gcAHoHfvx9xckEW4KGGdNcaZTK0hilhn7TU5/4yj2HqLjZ0584JgXNjq/D5jhx7ftrSz9bG+0YZ0JsUrL89k82/vxdvze8jnsvTM62GPXb/DFReeSG0wSt5DG39U+ACspaFFgiAYbTxIbpOsnDXOPNdrEVvusBePP/0CKaWYftLhHLD3zpT7Bpw2psXNVEKgY60opAPbhXQZoEAmQRke045TvMZacoUMv/nNnznk2NPoqw1SyGeXumAOK32plKReGWDrLTZmq803ciksKYfla5Z7K1xw2W+p1hukw7DNH5TL7ScMFKlUSCaTIpPLMXteDzf+4W6+9F+fZu21xtNsRog4F+9VV/teFB6cjlN+tg3kr9XrjBszmlVHjeLm2+9GhQGZbIaHHnqcQjbHJl/bgHozIlAyIX2IRDtKxAIUQyVFQgoRbZQ8EDSaEcVihk022oA//Pl+eqsV7v37I3xivY/ymU9MpD7Y8FikSOiCUoC2TiuGQYCOdOIyJRG8T91aYwgCST6X4dSzfsEhx54KoSKTSjktuwzWYgdE1gJSsu7E1Vv/D+cYwJx5vcyZ14OKzdhyjtxj5o+L2g1RFFHM5xio1Tll+uVJis56hlIcELVgJzNkc7YHXiAIZMhArcZ239qUz3xyXQaqg2At+c4SJ027jLvve4hCLk293nSBUeyvWesiXemyLXEOW2uDjiKXDMAipcJojZSCdDqkr2+A9T42kelTJyMt1BoNjjrx58x6ez7ZQjZBKxxGaT3g7s630Yh8bp9EmzabTZcBiiJCFaCN4LBjp3P8KeeS78gTSLlMWfqLL5zGEKRTrL3WhIX6fYvqbwK8/OrrVAZrPjIdGdhnM4ooFPI89MQzPPbk855EaxKmUguib0XrDh63QwIzISxSWayBQj7DD3faBt1o+oBH0rCGH+1/As+/8BrFYs6nSW1yPEFMq/NEXm9lpZIuXYwj8QY+Q2SNJZPN0F8dYKfvbM5PDtgTDMx47Q3+e5/jaDYiD67HOKvDL433ZVWgEEISRd6HtoJABggB2XyevsogO+9+BOdcfC3FUnGxU5HLRTiNtaSDkNHdXYlZG67mfOml19D1xohjM0kpGahWeeChJ0jCKdGel6clRAJa7llL89m2tKixlq0324ju7k6akcubZzNpZr4zh0n7H09/f5Uw3aLUSSESdyEOhiQO97Sxvytsku+OgztrDFIEVKo1pvx0X76z9WYYY/j7Q49yyJGnkcmkvXtiW0Gh96HxmjQIFPhEhI4MnR0F/vPsi2yx/V78+Z6/0dFV8pmjZa9NFks4hcfbOgo5Ro/qGrbmjG/0S6+/OWwBX+bZIwRz58wZEjgRQ+EJAYS2v+Nb7dMSMVnZ44irrDqKUaO6iZqRN9Gajo4i/3zkSQ4/9izSqVTrmI4h4jR1DDP5qLp1Po7RpLVOBNgY47WZoN6sc+UFJ/Llz38GA1x5/a2cdcG1FIpZGjE47s8vdh1IanwskYno6Mxx0x/uZdud9uOZl16m1FFcYmB9GQonRFHEqFFddHUWhh+FeR9t5sx3wPt0Iy7dDuTyhVYWq429ZBIszybBkEC0yCJtKSbpc+ZhqFolCf75KIro6C5x5a9v4oLLfkchl3HRuG0lJ5RUCRTmiCjSa2avm9swUR/nO/ekackXslx57lTWWX11giDk+FPP5/c33U2pmKfZjJJ72g60OT8bOjvyXH7VLfxwv2OYXa5QyOcT5tSIFE4QRJFm9KhO8oXcAgDO4sBIgvpggxmvzES9Tw3JihRMqSQfW3tiW5QMkTFOg6kWwRYhXFbJWh+ouANIHMMej0vauDRjgctljCVfzHPkidO57qY7KRYy6KiJMRptdKLVjA9isA5El0qigoAwCBxe6bHM2O2QgWBwoM7H15vARWcdTzadQgYBBxx5Cg889BTFYpZGo4nRtpWN0pps1jGUjjzuHPY76mSE9OTg5SyYwzLraMOYUZ0upabNYpvkeMfPm19mdk8PwQgKhtozYGNWHcWGX/hUCxwfQqptq7u2jlwrPXNetFjDSdYlUAHz5pTp6el1pbZ2aKJASokVgoOOPJVHHn+GXMEVziklsRgnPLFTkdSSu53eaEYen7SJppVSOjdEQKVS5RubbsD0Ew/FNJuUqxX2PGgKb86cRy6bcYVnwpWh5AsZenuq/OBHxzD9/KvIFbJDMkMjWjhj1ffxdSeypDjS7Dlz6O+vopRiJFHulJTUBwb56hf/i/Hjx9JsRP5CiXcTKwRJwNMKGH1Jh5KJdpVScs/9D/PO7LmkFmIpjDFk0il6K1V2/fExzJw1m0wmjY4M1rZY8w5zlEOyYYFSPt0ZF+z5qJ+YH5qiv7/K3j/akUP3/gFRo8nzL7/G/pNPcWUgAdQG6nR3dfD886+z5Q77cssdf6Wju9NvsBV3b+RiGzwhWGediQw3kom/62uvv8lAdWBEaU7hsyaZVMhB++zS5lM6+CbmLsZgp/VwivXaTHuWktYagwO4kdBsRlx7w59crex7rEgbCvkcL78xi10mHUF/ueIFUfgElPDUNOPrjFyWKDb5cSWpsS7jZa32OK5BSEVloMbU4w9k5+22Qgi4/b77+fGBU1BS0tVd5N77H2fb7x/Ev557kVJnR8LWWqGoyWLBSMaSTqVYY/UxS+jRwRvvzHOF+SPInAdBQGXOPPb+wY5svNH6NOoNpFQesjFJIDKEXhdbcR+IxBCS9QFPNp3iwQf/xSOPPUU+n3vPbIqSLkdumhGljgL1Rt1jA602NzGUZP0ujwOhGEpCxOW4ba6HcBq1UdeEUjFt6iGMHzeWIAi47ubbueqaW3n4kWfYYfdDeePtdyh1FJZJKnKZCmdccVkqFRk3dtTwYSS/Zs18y8EkK1ggla8FirSmd/YcdvruNpx+0iFEDadxEDbx51waUyY+Zvw/FlfaECcTpUBHEakwoL9vkJ+cdD4N381jYStQisFanaihOfLASdzy2wvo7u52OXyfPox/h6kAawyRP16YCjwpWLZKTfw5xiUnQkjCUFKp1Bm/+mpc9vPjGVXqIFvIc/wZF7LtrgdSqdcp5LIjRjBhMTp+CA8zdBRyjOrsHDY+Gfttz730KtLXPy9+bn74GruFQVqaUUS93oAoYtVVR3PiIT/myEN2ByU9+0YkVZjehrsj+ZYxSXmvP64LbMBqZ97TqZDJR5/Bg489TkdX57siXiFASkW53Mc6a07gwtN/ypZbbsjAYB1P4wQctuwqMV07F6kkwmvNuN7dGNdWRypX/4SQHgd1mlVKiZVNKtUqW27+Jb78+c9y6133EChFveG4DcsqR77MhRMhiLRhTHcnHaViUua9eP6mu9H1WpPnZryBqTcYkANosyhM+iXpJDe0C5oj6ypWLZX4+MfW5BubfImdt9+SNSZ8hEg3MJqEzxmb6CRnbl0lpBQuijXtjrR09DIdQSGf5WdnXsJFV9/gOJYLCGZMx+sr9/GNr32ZK86bwhoTxtBfHUCQQkrvL3qis02yih6eEhIjHRBv4kjdY8bNpuMESCWxaCSKer1GR6lAT88Au+93OH+85290FB2orpRa5qnIZa45rTasttqqju9nLIur8BKOrBRceNpRDAwOtpppLVPRjFOJuLLVdJrRo0ex2iqjGLva6OTEGvUmUgYo2cr6CCG8ZR/aKc4K2/adWpoKAYV8ipNPv5QTzryEQkchYbu3m/HK4CAispx2zMFMPnQ3pFRUqjWkCJPyCax1QZGwnmAikpw4xvoaIzxxxjPbfRcPV9YMwloa2kXjT/3rRfaZPJV/Pvk0qVRIb08v2XzOIyZ8eIXTdQXQjFttjNeCGlDDEpNUKmCzTUdG868oijxHUiV4YqJtk93UCkISHWxbr7PSCb1UikxKcdzU8zjlnKsoFAvv2lBBoCj39rHe2hM5c8ohfGubTagO1sFqpPTZMmkdPU+IodxU41ObRifn4za7RBg7tD+oEFgdgYXuziLX33AnBx1zOj39/Qgh+MKnP853v7U5Z1x4DeX+CqkgGHHac7E0J9ay5hofaYOEhh8QaR0Xhy3/Xp5xQ9QkRRgGbTQ42/aFRUJjE7GgJCB4XNvtkhGplNOoBx1+KhdccR3FrtKQkoX4s8rze9lys69yxbknMn78GPoqAwQqdEGUiZIIPY6+47Sk8HxRYdpYS77FTZwYUJ7BHqdX05kUYRBw8umXc+o5l2OVJGpGfOsbX+Oy805k7Jhuxq/+Eb6/91GE3v8fSdm6RRZObQxBJs0nPrqGv9hLFsSsyI50sk1orKWtbj2Otl0bGGtMkrtO+qLG7U2EE4goikilQwaqNfY58CSuu+VPdHR3YdpwQiUlkdYMVgfZd/fvcc6ZR6MCqPTXCFOphLihPGwVt33BWgLlkIQ4Y2QsrXRjpH0A5sqYrXXavxlFFPJZ3np7HkccM43rbruTXCGLqUccdcAeTD3uAKy19PYNsNP2mzPj5QM55uRzFuobj3jhjDMP2Uya1VdbNfb9P7T16rEmi9Ny7u8WCSIulIuFRLTVNQnpGqciLdpAKh1SG6yxyx5Hccdd972rRWEQBFQHBsimUvzq4lPZdZdvMjBYp1m3yNBpMuH7ImkdDTkfrMXKFsnDgQUGa0SSKYqNj5KuHaGONKVigX8/PYNd9jyCZ196lVwhR3OwwaVnnsgek7alOlhLWuT0Vwb4yeF78OxLr3HNb2+i1N017CYIKwjndHBGV6HAKqOWHOMcCavVYVgkOfK4aUJ79LZgt2RrnIaLmpZUSjJQrfHDfX7KHXffT2lU9xDBVEpR7i0zblQ31192Orvu8k0q/fUkOLNGO8xUtDrKxVoxbnXjWjYqv2nwuKVAR6bloviSDa0FpWKBe+97mB0nTebF12aSzqTIBCG/veQM9pi0LeX+frRuddiLIstAbZBzTpvMl9Zfn3Jf3wd2EBlRwimEoNmMGDd2Fbq7O/mwr3YSR7s/2C6Ntp2Wlrif7v9mQ5PLZpg7u8J3dj2EW//0P5S6OxONI6XTbH19/Wz19Y34y80X882tN6bSP4AKVOuAceUjNvEhjWn1Tmq5Hjapbk5KRXwWVUmFjlymrVTMcMHF17Pt9w7i9bdmEzU1H584kTt/fyk7fHcz13dThgknQEqBUFCrO/b/5edPYfzYMQzWassJe14awgkYrVlllW6CUCW434dZa74LnE8aV5HUhieTQkRLarWJyOZTPPfMDLb4zt7c8+CjlLpKicZUStKMNJVyP4fvuxu333ABH1tnooOJwhCE9ceXSKFaXT2SzkgOloonWcREDumbemElWJE0ujXWkMtlEFZy4JGnc9iJ0yDlXI3vbbs5d9xwCZ/77MeY31NNGjnEki58w7JUENLfX+WTn5rI1Rf9jJRQSQZq5Jt1ISDSfGSMM+lmBDnNSy6gIu7M0gLZY61pW420jDakw5BMJsMf7/g7W+18AE+/NINSR6teOwgU1YFBCukMV58/lemnHEa92aBea7pubLJlmmXSEcYmGyDe9NaapOAtgXf8ScYVkVh33sV8hldnzGS7XQ/mwiuvJ5VJU61UmXLUfvz6qjPp6MozUBsgm1XJMARP30dH2pdoQCaboa+/ymZf24ALpx1HbbC+wt23xcI5PzpxPP9bVrtpb03S8E0HfAAU+c5amXQahGDO7Pmcc/GvmXbRNaAkxUIh0TBKKco9vay3zkSuvfQ0Nvj8x6kM1ghViGgLaqR0/nuikKVE0BofY+KxKokbEQPxYLTr0GE0gKaYz3D7n/7Gfkecwptz55LKpMkGIZdddDrf32UrKn2DLs8ehD6at76dt3cZhCWI+Z/WIFGUeyvstus2vPn2PI45+SyKnR1Ji56RKZx+NMJ431Xuwx2nM4Q8m7B3jMASYdFgApQMyKTd5Zk7p5dfXncrF131e15+dSb5joJv4q89vGMpz53PTttvzXmnH8XYcavQVxkkVBKrHdxjYuEUgkCKhE1kk6yRKzuL6XYCSRAEjgIXad/5Q1Bv1MllsmADjjruPM657FqCdIjWmvXWXpNrLjqVz6+/Ln2VQeeCWYh0lCAQUrmSX1fVGWKNodFsuvMKAoRUzOspc9ShuzHrzbe54IpfeX9aj0zh1NaQCdOMHzd2SBpyiUzqBx6kve+RWGZaMyltCASQSl7TrDV57F/Pc/2td3Hz7ffw0iuvEWYydHR2YLTGWOs6Gw+6bsZTf3oAxx6xF0IpqgMNUmGIoFU9Gbd/0abV9lAIlXzPmHEufJSPFQmnUggvVA1NR6HAW+/M5eAjz+CmP95JsauDSqXKt7fYlAumH8P41UfTU64QhmHS4xP/+SJ2B6Tnn0ZuuFnMI9BJjbxrOXTalMOY8fIr/PmeB4b41SNGOF3FpaZUzDN2TPdS0ZyL5scsOyBVtEWiOtJEOqKvf5BZb77Nv59+gUf+9RwPPfYUTz/3EtXKAKlcho7Okmtdo3WCX5b7KkwYuwqXnH0C39xyIwZqNYiaTmOZ9o1lW+C99XVIomXejbXYyOXK43Mz/gCOYIKjK3Zk+cffn2K/o0/h3888R/cqXfT29HHYnj9k2qmTaegG5d5BwtDVFdHWKqiF1Vrv9zqCs1QqIaEkQxyUC9RUYLnsgpP59vcO4qnnXvR8VD2ShBOaTU3XR0qMGt0xbEUWf/E335nL/oefSr1Wb/N92roHe8FMRtVBqxMGC9GkbZWQ8RSMocdauPaNb0alWqVRbzB7bpm55TKVvoorIkulyGbSlLpK6DahjMejlOfMY+OvfZFrL/4Za0xYjepgzdfveK0svDBK3EwiG7dgbIWhQliEUEhv9FspUR/RK4E1rsCukMty+dW3cMTx06k2apS6O2k2nbl/c/YctDY0m02CVJDUsMeC2RqI4P9XPlL3KU8nuAIpXFrWTZKTRJFm3NjR/OrSU9nsO3vR299PKpVabjVFwaJoMB1pRnV1kM/nhx3BxcL5xutvceuf7mnLB7alORY06+8CtBb23AIa1toP0O5tn+XhFCEFgZIEStHR2dESXk/qpT0NaQyVnjLf22lbzpt2NKuM6qK/OkgYqCFdgGOip5tHJJNmsEI4bR03d01MunX+Zjzg1SJo1Juk04p0GPKzM65gyvSLCdMp3zHYYar5fI7rbryNtdYazynH709/tYISYVuTBZmkZ5vNyEf7Iik5iSKdsJri6R2uG53zS3vLFT7x8YlMO/kwJu1/AmEYLrcc/CJpTms0a40fl1CxhgPQWuPqaWbNmoWSgmKp4/0hqfcbZLk0IaUh0JJ9T7MV+5cBcObUyRx50O5EkaE22HBFa7Rl54VNuiIrpdBR5IdkxRMplG8Ga7z5t0nDLOErIY3RFIt55s3p4b+POJUbb7uTQkfRk8PMkOCu0N3F6T+/nDXHj2GvSTvQU676Kk9X12RdL+9k+EFccxTPPTI+d2uMQfl2j67Zgit3ntdT4b933oaXX57FlDMuoKOzc7mY90XSnBjLmmtMWAiAvfhC8MrM2ehGM2k9OOIhJ0AFAeVymYkTVueSM49lyy02cgx6RMJQjzdy3MQr7v5htXHuSxshVXuTazyxREqFNpFDDoxASENHPs+jj/2HvQ6ewpP/eYGOzlIy5GBhaEo6n2Xy8dOZMGF1ttpsQ+b3VlxJh3b9lOJBA8IHRvEQWOG5q0oqF7lHzQRKiwMxaaGnXOWEo/fmzTfe5rJf/X6ZjDkcHggPrLvWkmGcsSvwzux5fgDkyF8uDSkoz5vPNpt8hfv+cAVbbrERA9U6viFiIphxea7RJuk9ZGmbq2lp6yTcor3FKUmBQmtBEEI+m+PyX9zMVjvuy1MvvkypqyNpjf1eLlOgFA1t2H2/Y/nXMzModeQgMi4jJYQfH9PyamTc8sanSmM/UgVBEuG30wolksF6nXOmH8PW3/g65d6+pInYChFO4c1GOpth/PgxSxSpx27q22/NAakWeybN8l5KKeqNJgPVQY6fvA83/vocxo8fS602OOSmJCnOdne2fQBXnNzx3zih3yF8AZ1wRb7GUCykqA82OOzo6ew9eQoDzeYiF5252vc0c3p62W3vY3jnzXlksykwwmtkz5y3rY7Fsi2SjwOoeIZpXLqRtN1WvixZwtUXTGX9T6xHX39lmbLo5QdJlDaGXDbDqqO7lwhyjFtFvz7rbYSS2BEsm0Gg6OuvsGqpxE1XncXUEw9EKEWt3kSoACMMIu7yRgueETIehCWwcQsa/zsG4JMyC09UdkmoiHwuw3+efpnNt9uHcy69lmJnB4FSi+X6aK0pFvI89ewLTDrgBGq1JmEqSDrbtbtYyTQRo1vEZusbg7WNVGyNdnGbqjpYp3tMJ1ddfDKrdndSq9WS3lfL3awbYyjmsozqKsUgzzDz2IJqdZDZ88vJ0KiRmNKUSlKe18OXP/8Z7r71Ur79rU2o1gbczVGuyUH7MNLYZMdWRnuihtbakzrsEA1r4vGF2jpCsjHkcnlu/cM9bLbdj3n8mf9Q6i4l/ToXd0WRptRZ4q57/86BR5xOJhUipfbZoBaP1U0JwUNGkdforSkeAucLx92mhZBoo0mnAqr9VT736Y/yywtOIRUENKNlQxKRH2SKo0iz6qguOjs7aI2SWFzhdL/nzJnH/IX0CxoZ/qULbCp9Vfad9D3uvOkiPrbuRAYGI0KVdZ2EvfYziW9pEpw21i0xRzSeKYQ32TGRIy4nbkaaVKBIp1KcdtaVfH/fn9A7OOC6uS1hoOG613Xxy+tv4bTpV9JRKLoZ6X6SWzxwIVAqyR6lUqGDtnzGyhidbLKWuQ8c9CRSlHurbLXFl5g2dTLNen1FCKdrDjBhwmqk0imSLnvD0pzwzAszmDOvhzAYWZ3lgsDVbtcHa5x32k+4+NyfksmmqdcapEIJVreCCUMyh116bRjX8MSZnYRh73MDUkhUTMWzYE2TUjFLX2WAHXY/nGNPPhcZBqRTS6+bmzGGfKnIidMu4rY/3kehkKJerydwVTySJqblRc2mGwjb9rhUbnhBFDVbboGAyEQYYM7cXvaZtCP7TNqZ/vm9Sz1Akh8IpESaceNWSb7w8PaHu3OPPfYsJtIjigsaV0OOHT2KP/7mfA7ce2cajaZP3wUtfznORrWxhmibmR7HQUlxms++xKMEYyDeaEM+n+fJp59j6+335bY77qGju9NT85YetBb3DVVhwAFHncZzz79KRzFHPOYl/k7xqJdWx5A2IrLfkTEm2t7LUwhQKqDcV+Vnxx3EVpt/lXJP71Jl0X+wJysEn1xnzWFj4batFufOe/6JTI0MrSn9DSjP72XLjb/MXTddwlZbbESzHrk0ZDy0q634LWGm0zb0II52Eyy9NdzVmLahCNbR77K5NDfcfDdbbL8/j//nOdc0K9LL5JoYY0in08ycM4dJ+59AuVwllQpa/T7jFt5tlbROcwukUM4v9pwAoy06Mq0WOb4FjjGaXDbksp9P4WMfXYtKZWCpRfDyA3dfKmSNCR/xN3TxP0BHbibjjbfcyT+ffIp8LrfC+j22w0SNSFOtDHD4/pO4/Xfns+46E6jXm34gQKtZV6sPJ6221wsw6ZPuxt7PlL6HkjZOz0bGEqZCglSaY6dewC4/Por+gQHHB13GQLbWmo5inocf/Rd7HzLVj6txfqn0mt0V03nkwAofobu/lQzcY23XJAh8tssYwjBkYLDBmNVG8atLzmB0Z4l6vbFUyjzk+2Gc2hiyYci4MaOHFak3o4ggDHjm2ZeYfPzZBGHIio6EgkDRX6lSyKT59cWnMv3UyYhAuJGCfsfHc8UXnBYn2hstxN3f2pjzMVDuAiWX/Wk0mxRyaWa9NYftf3Aop519OblCjlQQLDeGTxRpOkZ1cvMf7+KI486mUMwShoG3Dq3Mlmor+DNGexy0RboJgsClXn0fqVQqdHTAQFKpVvncZ9fh0rNOQrRDVEuiRN5rSFZM6eos5Dlkn10p+f5Ii/KBrnG+IVABT/9nBt/d/XDeePMdstnMwtNvywkmUkrRN7+XL3z2k9x0zVlsvumGNBsaIW3CoWxnSQnRqnaMTXMcuVrPjRSCIeMFbdKdwR2rkM/w8CP/Zofdj+CBh56g1F1KZpUv12Us6WyWvz34GF0dnXxto/WpDAz6/qjW59f9SGvfpS5Ol7oUq0zGE8YkHuMbjBlrCYOQgcoA639uXYq5Dv74l3tJp9PLSHP64QTdXZ10dS0aVS4u9I/LWX93wx1sucN+zHht1vv2plzmZtwPc+rrLbPPbjty162X8ulPrUuj0UAFLZaO9VCZEEPHWrdrl5YYilb+MRk4bRGexBsGilw2zVW/uoWtdtyfF199g1K3I+yuiO0Z1yvlC3mOnnI2t952H92lIlGjvWLU9bEXwmCsJggkUrV4oFK5XLxrB249MgEY1+QtSIWU+6scsv8uHHngj+jvKS9R8wz5fpF6FGm6R3/wcIJYKIUftvTyK2+wx77Hs8u+xzK/XKaQz66wThLKN83KSMVl03/KJeefQKkjTyPSHm81HkgXiYgl3YRty6dsZSXbmrcaMwT61caClBTyeebOnc9+h57Cjw+ZSl1H5LOZFd77Mq7iJJDsddhJPPLoCxRLWbTRCdlDm1ZO3b3ewUlJipO2KN+LfRxcSd8PtLevwknH7s8u3/km5fm9Dk8djgv2fprTDScoDckqtPMhYzWvlEIFijmz53PFL27k7Ct+y9x58yl2FP2ovBWjMYNAUS7384mPrcXV553EFzb4VHIugZLJ7B2EcB2A2yNyYdtaOcUSGPMgrccDrcNAPaySy6YZqDe48ppbOOOcK3nxldcplorJaMKRsIwxpFMhPZV+vr/3Edzx+4tZffVVqNUaPjukkSrwzYJNMrrGeE0prPRC6DexcRZHxoiFgCgyNFSDC8/5Ka++9TaPPPE0hcLiW87gfTFOa/nMeusOhVGMTXwNh5W55qdX/foWzr/0el55fRaZfJaOUscK7btjgfLseXz9q1/guqvPZOzYVak3Gj7oET5j08rgxGbPxMwhnwMXQ0a0uMetcLnzdDpI+uwN1prccuv/cNr5v+Dhx/9NmE7T0Tmyeg+1InhDPpdjxsuvcdCRp3P7jeeDsNQGmsgw8FG7RWuL9uToVCogagLCcT6dDypo+uK7QAmiuiv408ZSrzUplYpcMv14Nvv2HlRqDTLpcLFijg+E9MdPWC0ZXBo7xrEb8cQTz/Dnux7k1zf9if88P4Mw6wvA2soalnvg4wVTAsccvg+nTjk48UbSqdRSk/zBwTqvz5zLizNe5aHHn+XPd/+dR574N1pAR6ljSL3RSFzxgK6/3P93Dv3JdE76yX50dbmWjUa7Uo4hGle77228M+g7YpIK3HNtCSR8PzKaEXzuM+vwm8uns8ueh3tq4KK3Wg/e2z8xhKkUa6y2KlJKUiknkS+9/Br33v8ov7/1Lh545CkqlSpBJv2uArAVtvzovq5ikbnlfnY/YApa6yGTfRMW0bsSC3aoiNuhkXj8/nnz5vPWm7OZ9c5s5pf7adbqyHSKXD7rx/N9OJpO6EiTz+c5/4rfcM/9D/H59T+N8VM4RFJC4xEIaxPr0t66RyDbargSzmALA8aSDjMUCwXmlRfP/xT58RvZhcNImmyY5t6bLyNIh9z/wGPc+dcHuO+fTzJv3nwIJLlc1kERyczFkbOMMQz2V1p5t/fNcYlFV5kuynLT08LAzwGSLTjmQ7iklG5gQq22gP1puz7vWeL1HmSg2E933c/IFAsEUi4WUrFQ4Yx9zFQYssa4sbz21tv0zu8FJcnmMoSBbw29IvC6xYzU38vsL5nbYIdMcvvfsJIM17JSFsOYa/SewhkLaL3ZJBWGhEHgYQP7v+aGrFwjewXv774Jcul00iZl5Vq5RoxwAiNyBMjK9X9jyZWXYOVaKZwr18q1UjhXrpXCuXKtXMt4/X/qUYN2mF8BiQAAAABJRU5ErkJggg==') no-repeat right center;background-size:contain}
+  .body{min-height:0;display:flex;flex-direction:column;justify-content:center}
+  h1{font-family:var(--serif);color:var(--cream);font-size:64px;line-height:1.02;font-weight:600;letter-spacing:.01em}
+  h1 em{color:var(--gold);font-style:italic;font-weight:500}
+  h2{font-family:var(--serif);color:var(--cream);font-size:46px;font-weight:600}
+  h2 em{color:var(--gold);font-style:italic;font-weight:500}
+  .label{font-family:var(--mono);letter-spacing:.26em;font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+  .sub{font-family:var(--serif);font-style:italic;font-size:23px;color:var(--cream-dim);max-width:800px;line-height:1.4;margin-top:20px}
+  .disc{font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:#566f8d;display:flex;justify-content:space-between;gap:18px;border-top:1px solid #122b4a;padding-top:8px}
+  .tp .k,.pillar .r .k,.ec .k,.center .l,.sh,.node .k,.zonebar,#scenelabel,.contact .min,.tagrow,.legend span,.step .sn{font-family:var(--mono)}
+
+  .tagrow{margin-top:26px;display:flex;gap:34px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--muted)}
+  .tagrow b{display:block;color:var(--cream);font-size:12px;margin-top:5px;letter-spacing:.08em}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:14px}
+  .tp{border-top:1px solid var(--line);padding-top:16px}
+  .tp .k{letter-spacing:.24em;font-size:10px;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .tp .t{font-family:var(--serif);font-size:25px;color:var(--cream);margin-bottom:10px;line-height:1.12}
+  .tp .d{font-size:13px;color:var(--cream-dim);line-height:1.55}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px;min-height:0}
+  .pillar{background:rgba(14,42,71,.45);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .pillar .h{background:var(--ink);padding:15px;border-bottom:1px solid var(--line);text-align:center}
+  .pillar .h .t{font-family:var(--serif);font-size:20px;color:var(--cream)}
+  .pillar .h .s{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--gold);margin-top:3px}
+  .pillar .b{padding:15px 17px;display:flex;flex-direction:column;gap:12px}
+  .pillar .r .k{letter-spacing:.18em;font-size:9px;color:var(--teal);text-transform:uppercase;margin-bottom:5px}
+  .pillar .r .x{font-size:11.5px;color:var(--cream-dim);line-height:1.5}
+
+  .scurvebox{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+  .zonebar{display:flex;letter-spacing:.2em;font-size:9px;text-transform:uppercase;color:#7d93ad}
+  .zonebar .z{padding:5px 0;border-top:1px solid #163052}
+  .z.early{flex:0 0 34%}.z.growth{flex:0 0 32%;color:var(--gold);border-top-color:var(--gold);text-align:center}.z.maturity{flex:1;text-align:right}
+  .canvasbox{position:relative;flex:1;min-height:260px}
+  canvas{width:100%;height:100%;display:block}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .legend span{font-size:11px;display:flex;align-items:center;gap:7px;color:var(--cream-dim);cursor:pointer;transition:color .15s,opacity .15s;padding:2px 5px;border-radius:3px}
+  .legend span:hover,.legend span.hot{color:var(--cream);background:rgba(201,162,75,.1)}
+  .legend i{width:16px;height:3px;border-radius:2px}
+
+  .engine{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;min-height:0;margin-top:12px}
+  .ec{margin-bottom:20px}
+  .ec .k{letter-spacing:.22em;font-size:10px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+  .ec .t{font-family:var(--serif);font-size:21px;color:var(--cream);margin-bottom:5px;line-height:1.15}
+  .ec .d{font-size:12px;color:var(--cream-dim);line-height:1.55}
+
+  .alloc{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:center;min-height:0;margin-top:12px}
+  .donutwrap{position:relative;display:flex;align-items:center;justify-content:center}
+  .center{position:absolute;text-align:center}
+  .center .big{font-family:var(--serif);font-size:40px;color:var(--cream)}
+  .center .l{letter-spacing:.2em;font-size:9px;color:var(--gold);text-transform:uppercase;margin-top:4px}
+  .alloclist{display:flex;flex-direction:column;gap:6px}
+  .sh{letter-spacing:.2em;font-size:10px;text-transform:uppercase;margin:6px 0 2px;padding-bottom:4px;border-bottom:1px solid #163052}
+  .ali{display:grid;grid-template-columns:13px 1fr auto;align-items:center;gap:12px;cursor:pointer;padding:3px 6px;border-radius:4px;transition:background .15s}
+  .ali:hover,.ali.hot{background:rgba(201,162,75,.12)}
+  .ali i{width:11px;height:11px;border-radius:2px}
+  .ali .nm{font-size:12px;color:var(--cream)}
+  .ali .nm small{display:block;color:var(--muted);font-size:9px;margin-top:1px}
+  .ali .pc{font-family:var(--serif);font-size:18px;color:var(--gold)}
+
+  .flow{display:flex;align-items:stretch;justify-content:center;flex:1;flex-wrap:wrap;gap:0;margin-top:6px}
+  .node{background:rgba(14,42,71,.5);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:5px;padding:14px;width:140px;min-height:112px;display:flex;flex-direction:column;gap:6px;cursor:default;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .node:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .donutwrap canvas{cursor:pointer}
+  .node .k{letter-spacing:.14em;font-size:8px;color:var(--teal);text-transform:uppercase}
+  .node .t{font-family:var(--serif);font-size:16px;color:var(--cream);line-height:1.08}
+  .node .d{font-size:9px;color:var(--muted);line-height:1.4;margin-top:auto}
+  .conn{align-self:center;width:22px;height:1.5px;background:var(--gold)}
+  .oversight{font-family:var(--serif);font-style:italic;font-size:12px;color:#7d93ad;text-align:center;margin-top:14px}
+
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px;min-height:0}
+  .cred{border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;padding:24px;text-align:center;background:rgba(14,42,71,.4)}
+  .cred .num{font-family:var(--serif);font-size:46px;color:var(--gold)}
+  .cred .cl{font-weight:600;font-size:13px;color:var(--cream);margin-top:8px}
+  .cred .cd{font-size:11px;color:var(--cream-dim);line-height:1.55;margin-top:12px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px}
+  .step{padding:0 26px;border-left:1px solid var(--line)}
+  .step:first-child{padding-left:0;border-left:none}
+  .step .sn{font-family:var(--serif);font-size:14px;color:var(--gold);font-weight:600}
+  .step .st{font-weight:600;font-size:14px;color:var(--cream);margin:6px 0 8px}
+  .step .sd{font-size:11px;color:var(--cream-dim);line-height:1.5}
+  .contact{margin-top:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .contact .who{font-family:var(--serif);font-size:22px;color:var(--cream)}
+  .contact .who small{display:block;font-style:italic;font-size:13px;color:var(--muted);margin:2px 0 5px}
+  .contact .email{font-size:14px;color:var(--gold)}
+  .contact .min{letter-spacing:.14em;font-size:10px;color:var(--muted);text-transform:uppercase;text-align:right}
+  .contact .min b{display:block;font-family:var(--serif);font-size:20px;color:var(--cream);margin-top:3px;letter-spacing:0}
+
+  /* ---------- Controls ---------- */
+  #controls{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;align-items:center;gap:12px;z-index:50;
+    background:rgba(6,18,36,.92);border:1px solid var(--line);border-radius:40px;padding:8px 16px}
+  #controls button{background:none;border:none;color:var(--cream-dim);cursor:pointer;letter-spacing:.1em;font-size:11px;text-transform:uppercase;padding:6px 8px}
+  #playbtn{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:13px}
+  .progress{display:flex;gap:6px}
+  .pdot{width:9px;height:9px;border-radius:50%;background:#23456e;cursor:pointer}
+  .pdot.on{background:var(--gold)}
+  .pdot.done{background:#39618f}
+  #scenelabel{letter-spacing:.14em;font-size:10px;color:var(--muted);text-transform:uppercase;min-width:130px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .frame{width:96vw;height:auto;min-height:84vh}
+    .scene{position:relative;inset:auto;padding:22px 22px 30px;min-height:84vh}
+    h1{font-size:38px}h2{font-size:30px}.sub{font-size:17px}
+    .grid3,.pillars,.creds{grid-template-columns:1fr;gap:16px}
+    .engine,.alloc{grid-template-columns:1fr;gap:24px}
+    .donutwrap canvas{width:240px!important;height:240px!important}
+    .flow{flex-direction:column;align-items:center}
+    .conn{width:1.5px;height:18px}
+    .steps{grid-template-columns:1fr;gap:18px}
+    .step{border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+    .step:first-child{border-top:none;padding-top:0}
+    .scene:not(.active){display:none}
+    .tagrow{gap:20px}
+    #scenelabel{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="card" id="gcard">
+    <span class="px" style="width:124px;height:60px;background-position:center;margin:0 auto 26px"></span>
+    <div class="glabel">Penwarne Convergence Strategy &middot; ISIN CH1494954782</div>
+    <h1>For <em>Professional Investors</em> Only</h1>
+    <p>The materials beyond this point relate to the Penwarne Convergence Strategy, an Actively Managed Certificate. They are directed only at Professional Clients and Eligible Counterparties as defined under the FCA Handbook, and at persons within Article 19 (Investment Professionals) and Article 49 (High Net Worth Companies) of the Financial Services and Markets Act 2000 (Financial Promotion) Order 2005. They are not directed at, and must not be relied upon by, Retail Clients or any US Person.</p>
+    <div class="attest">By selecting <b>Confirm</b> you represent that you are a Professional Client or Eligible Counterparty, that you are not a US Person, and that you are accessing these materials for information purposes only. Capital is at risk.</div>
+    <div class="gbtns"><button id="gyes">Confirm &mdash; I qualify</button><button id="gno">I do not qualify</button></div>
+    <div class="gdisc">Penwarne Digital Assets acts in an execution-only, operational support capacity and does not provide investment advice, does not make investment recommendations, does not exercise portfolio discretion and does not accept or hold client money or client assets. Any investment management, portfolio discretion and regulated investment activity in relation to the Penwarne AMC structure is undertaken by Profin Partners Ltd, authorised and regulated by the UK Financial Conduct Authority (FRN 595504). This communication is for information purposes only and does not constitute investment advice, a personal recommendation, a financial promotion to Retail Clients, or an offer or solicitation. Any investment is subject to the applicable issuer documentation and final terms, which prevail. Penwarne Digital Assets Ltd is registered in England &amp; Wales (16919154).</div>
+  </div>
+  <div class="card" id="gno2" style="display:none">
+    <h1 style="font-size:26px">Access not available</h1>
+    <p style="text-align:center">These materials are restricted to Professional Clients and Eligible Counterparties. If you believe you qualify, please contact <span style="color:var(--gold)">investments@penwarne.com</span>. You may now close this window.</p>
+  </div>
+</div>
+
+<!-- ===================== STAGE ===================== -->
+<div id="stage">
+<div class="frame">
+
+  <!-- 1 · TITLE -->
+  <section class="scene active" id="s1">
+    <div class="rail"><span>ISIN CH1494954782 · AMC · FCA-Regulated Strategy Manager</span><span class="px"></span></div>
+    <div class="body">
+      <h1>The <em>Convergence</em><br>Strategy</h1>
+      <p class="sub">A structural argument for how institutional capital should access the two compounding S-curves of the next decade — within a regulated, ETF-only certificate, governed by a UK-authorised strategy manager.</p>
+      <div class="tagrow">
+        <span>Issuer<b>Expand2 PCC · Guernsey</b></span>
+        <span>Structurer<b>GenTwo Pro AG</b></span>
+        <span>Strategy Manager<b>Profin Partners · FCA</b></span>
+        <span>Custody<b>Interactive Brokers · InCore</b></span>
+      </div>
+    </div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 2 · THESIS -->
+  <section class="scene" id="s2">
+    <div class="rail"><span>The Thesis · 01</span><span class="px"></span></div>
+    <div class="body">
+      <div class="label">Seven curves, one engine.</div>
+      <div class="grid3">
+        <div class="tp"><div class="k">The Thesis</div><div class="t">Two compounding S-curves</div><div class="d">Digital monetary infrastructure and exponential technology define the next decade of institutional return — captured through seven listed ETFs.</div></div>
+        <div class="tp"><div class="k">The Dispersion</div><div class="t">Each on its own curve</div><div class="d">Every constituent sits at a different point on its adoption curve. That dispersion is the rebalancing engine at the heart of the strategy.</div></div>
+        <div class="tp"><div class="k">The Wrapper</div><div class="t">Seven ETFs, one ISIN</div><div class="d">A Guernsey-issued AMC, structured via GenTwo, with daily NAV by InCore Bank AG and ETF custody at Interactive Brokers.</div></div>
+      </div>
+    </div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 3 · S-CURVE -->
+  <section class="scene" id="s3">
+    <div class="rail"><span>The S-Curve Thesis · 02</span><span class="px"></span></div>
+    <div class="body">
+      <div class="label">Seven instruments. Seven adoption curves.</div>
+      <div class="scurvebox">
+        <div class="zonebar"><div class="z early">Early Adopters</div><div class="z growth">Exponential Growth</div><div class="z maturity">Maturity</div></div>
+        <div class="canvasbox"><canvas id="scurve"></canvas></div>
+        <div class="legend" id="scurveLegend"></div>
+      </div>
+    </div>
+    <div class="disc"><span>Illustrative only. Not a forecast or representation of future performance.</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 4 · STRUCTURAL ARGUMENT -->
+  <section class="scene" id="s4">
+    <div class="rail"><span>The Structure · 03</span><span class="px"></span></div>
+    <div class="body">
+      <h2>It Is a <em>Structural Argument.</em></h2>
+      <div class="pillars">
+        <div class="pillar"><div class="h"><div class="t">The S-Curve Thesis</div><div class="s">Every instrument is on an adoption curve.</div></div>
+          <div class="b">
+            <div class="r"><div class="k">Selection Criterion</div><div class="x">We hold these instruments not because they are ETFs, but because each S-curve compounds independently.</div></div>
+            <div class="r"><div class="k">Independent Compounding</div><div class="x">Distinct adoption velocity, demand driver and correlation profile — curve selection, not correlation management.</div></div>
+            <div class="r"><div class="k">Machine vs Components</div><div class="x">BlackRock and Fidelity built the instruments. Penwarne built the structure that uses them.</div></div>
+          </div></div>
+        <div class="pillar"><div class="h"><div class="t">The Rebalancing Engine</div><div class="s">Inter-sleeve correlation creates the alpha.</div></div>
+          <div class="b">
+            <div class="r"><div class="k">How It Works</div><div class="x">Both sleeves share a long-run trajectory but diverge in the short run. That tension is the engine.</div></div>
+            <div class="r"><div class="k">Mechanical Harvest</div><div class="x">Systematic rebalancing harvests the spread — growing exposure through discipline, not new capital.</div></div>
+            <div class="r"><div class="k">Built for Drawdown</div><div class="x">Diversification across seven curves is engineered for better downside behaviour than any single sleeve.</div></div>
+          </div></div>
+        <div class="pillar"><div class="h"><div class="t">The Governance Thesis</div><div class="s">Approvable where direct exposure isn't.</div></div>
+          <div class="b">
+            <div class="r"><div class="k">The IC Barrier</div><div class="x">Direct token holdings remain unapprovable for most committees — custody risk, regulatory ambiguity, no precedent.</div></div>
+            <div class="r"><div class="k">The Resolution</div><div class="x">A certificate of regulated, listed ETFs under FCA strategy management clears every one of those hurdles.</div></div>
+            <div class="r"><div class="k">Bottom Line</div><div class="x">One ISIN, one mandate, full IC documentation — IC-approvable today.</div></div>
+          </div></div>
+      </div>
+    </div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 5 · ENGINE -->
+  <section class="scene" id="s5">
+    <div class="rail"><span>The Rebalancing Engine · 04</span><span class="px"></span></div>
+    <div class="body">
+      <h2>The <em>Engine</em> at Work.</h2>
+      <div class="engine">
+        <div>
+          <div class="ec"><div class="k">The Tension</div><div class="t">When one sleeve surges, the other lags</div><div class="d">Digital infrastructure and exponential technology share a long-run trajectory but are negatively correlated in the short run.</div></div>
+          <div class="ec"><div class="k">The Harvest</div><div class="t">Rebalancing across the spread</div><div class="d">The discipline mechanically sells strength into weakness — converting volatility into a structural source of return.</div></div>
+          <div class="ec"><div class="k">The Discipline</div><div class="t">Rules-based, documented, repeatable</div><div class="d">A 65/35 mandate with a defined rebalancing policy, escalation path and full audit trail — the machine, not discretion.</div></div>
+        </div>
+        <div class="canvasbox" style="min-height:300px"><canvas id="enginecv"></canvas></div>
+      </div>
+    </div>
+    <div class="disc"><span>Illustrative mechanism only. Not a forecast or representation of future performance.</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 6 · ALLOCATION -->
+  <section class="scene" id="s6">
+    <div class="rail"><span>Portfolio Architecture · 05</span><span class="px"></span></div>
+    <div class="body">
+      <h2>The <em>Allocation.</em></h2>
+      <div class="alloc">
+        <div class="donutwrap"><canvas id="donut" width="320" height="320" style="width:320px;height:320px"></canvas><div class="center"><div class="big">65/35</div><div class="l">Digital · Exponential</div></div></div>
+        <div class="alloclist" id="alloclist"></div>
+      </div>
+    </div>
+    <div class="disc"><span>ETF-only access · No private keys · SIPC-protected custody · Daily liquidity · T+2</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 7 · ARCHITECTURE / COUNTERPARTIES -->
+  <section class="scene" id="s7">
+    <div class="rail"><span>Structure &amp; Counterparties · 06</span><span class="px"></span></div>
+    <div class="body">
+      <h2><em>Architecture.</em></h2>
+      <div class="flow">
+        <div class="node"><div class="k">Investors</div><div class="t">Family Offices</div><div class="d">Professional clients &amp; eligible counterparties</div></div>
+        <div class="conn"></div>
+        <div class="node"><div class="k">PCC Issuer</div><div class="t">Expand2 (Guernsey)</div><div class="d">Ring-fenced certificate vehicle</div></div>
+        <div class="conn"></div>
+        <div class="node"><div class="k">Structurer</div><div class="t">GenTwo Pro AG</div><div class="d">Product engineering &amp; issuance</div></div>
+        <div class="conn"></div>
+        <div class="node"><div class="k">Strategy Mgr</div><div class="t">Profin Partners</div><div class="d">FCA-regulated · FRN 595504</div></div>
+        <div class="conn"></div>
+        <div class="node"><div class="k">Custody</div><div class="t">IBKR · InCore</div><div class="d">Execution, custody, NAV · T+2</div></div>
+      </div>
+      <div class="oversight">Profin Partners (FCA FRN 595504) as Strategy Manager · Guernsey-issued AMC via Expand2 PCC · InCore Bank AG (FINMA) Paying Agent &amp; NAV · Execution &amp; custody at Interactive Brokers · Legal counsel Edwin Coe LLP</div>
+    </div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 8 · CREDENTIALS -->
+  <section class="scene" id="s8">
+    <div class="rail"><span>Strategy Credentials · 07</span><span class="px"></span></div>
+    <div class="body">
+      <h2>The Experience Behind the <em>Strategy.</em></h2>
+      <div class="creds">
+        <div class="cred"><div class="num">10+</div><div class="cl">Years Crypto Research &amp; Trading</div><div class="cd">A decade investing, trading and researching digital assets across BTC, ETH, SOL, DeFi and alternative L1s — through multiple full market cycles.</div></div>
+        <div class="cred"><div class="num">&pound;100M+</div><div class="cl">Private Client Wealth Managed</div><div class="cd">Institutional background at Barclays Wealth and Hargreaves Lansdown — mandated multi-asset portfolios, FCA-supervised throughout.</div></div>
+        <div class="cred"><div class="num">10,000+</div><div class="cl">Hours Market Mastery</div><div class="cd">The threshold for genuine domain expertise — achieved across digital assets, derivatives and multi-asset trading via Interactive Brokers.</div></div>
+      </div>
+    </div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+  </section>
+
+  <!-- 9 · NEXT STEPS -->
+  <section class="scene" id="s9">
+    <div class="rail"><span>Next Steps</span><span class="px"></span></div>
+    <div class="body">
+      <h1>Ready to <em>Explore</em><br>the Opportunity?</h1>
+      <div class="steps">
+        <div class="step"><div class="sn">01 — Review</div><div class="st">The IC Briefing Pack</div><div class="sd">Information Memorandum and full subscription documentation.</div></div>
+        <div class="step"><div class="sn">02 — Due Diligence</div><div class="st">Introductory Call</div><div class="sd">A walk-through with the Penwarne Digital Assets strategy team.</div></div>
+        <div class="step"><div class="sn">03 — Subscribe</div><div class="st">KYC / AML via Edwin Coe LLP</div><div class="sd">Complete onboarding. Minimum USD 100,000.</div></div>
+      </div>
+      <div class="contact">
+        <div class="who">Alexander Hill<small>Director &amp; Strategy Engineer · Penwarne Digital Assets Ltd</small><span class="email">investments@penwarne.com</span></div>
+        <div class="min">Minimum Investment<b>USD 100,000</b></div>
+      </div>
+    </div>
+    <div class="disc"><span>For professional investors only (Art.19 &amp; Art.49 FPO). Capital is at risk. Not available to US persons.</span><span>ISIN CH1494954782</span></div>
+  </section>
+
+</div>
+</div>
+
+<!-- ===================== CONTROLS ===================== -->
+<div id="controls">
+  <button id="prevbtn">&lsaquo; Prev</button>
+  <button id="playbtn">&#9658;</button>
+  <button id="nextbtn">Next &rsaquo;</button>
+  <div class="progress" id="progress"></div>
+  <div id="scenelabel">01 · Title</div>
+</div>
+
+<script>
+(function(){var g=document.getElementById('gate');
+  document.getElementById('gyes').onclick=function(){g.style.display='none';};
+  document.getElementById('gno').onclick=function(){document.getElementById('gcard').style.display='none';document.getElementById('gno2').style.display='block';};
+})();
+/* ---------- Walkthrough engine ---------- */
+var scenes=[].slice.call(document.querySelectorAll('.scene'));
+var labels=['01 · Title','02 · Thesis','03 · S-Curve','04 · Structural Argument','05 · Engine','06 · Allocation','07 · Architecture','08 · Credentials','09 · Next Steps'];
+var dur=[12000,18000,22000,22000,20000,20000,20000,16000,16000];
+var idx=0,playing=false,timer=null;
+var prog=document.getElementById('progress');
+scenes.forEach(function(_,i){var d=document.createElement('div');d.className='pdot';d.onclick=function(){pause();go(i);};prog.appendChild(d);});
+var dots=[].slice.call(prog.children);
+var playbtn=document.getElementById('playbtn'),sl=document.getElementById('scenelabel');
+var drawn={};
+function show(){
+  scenes.forEach(function(s,i){s.classList.toggle('active',i===idx);});
+  dots.forEach(function(d,i){d.classList.toggle('on',i===idx);d.classList.toggle('done',i<idx);});
+  sl.textContent=labels[idx];
+  if(idx===2&&!drawn[2]){drawn[2]=1;setTimeout(drawSCurve,60);}
+  if(idx===4&&!drawn[4]){drawn[4]=1;setTimeout(drawEngine,60);}
+  if(idx===5&&!drawn[5]){drawn[5]=1;setTimeout(drawDonut,60);}
+}
+function go(i){idx=(i+scenes.length)%scenes.length;show();if(playing)seg();}
+function next(){if(idx<scenes.length-1)go(idx+1);else pause();}
+function prev(){go(idx-1);}
+function seg(){clearTimeout(timer);timer=setTimeout(function(){if(playing)next();},dur[idx]);}
+function play(){playing=true;playbtn.innerHTML='&#10074;&#10074;';seg();}
+function pause(){playing=false;playbtn.innerHTML='&#9658;';clearTimeout(timer);}
+playbtn.onclick=function(){playing?pause():play();};
+document.getElementById('nextbtn').onclick=function(){pause();next();};
+document.getElementById('prevbtn').onclick=function(){pause();prev();};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){pause();next();}if(e.key==='ArrowLeft'){pause();prev();}if(e.key===' '){e.preventDefault();playing?pause():play();}});
+window.addEventListener('resize',function(){drawn={};if(idx===2)drawSCurve();if(idx===4)drawEngine();if(idx===5)drawDonut();});
+
+/* ---------- Canvas helpers ---------- */
+function fit(cv){var r=cv.getBoundingClientRect();var dpr=window.devicePixelRatio||1;var w=Math.max(300,r.width),h=Math.max(200,r.height);cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return{w:w,h:h,c:c};}
+function lg(t,k,x0){return 1/(1+Math.exp(-k*(t-x0)));}
+
+/* ---------- S-Curve ---------- */
+var inst=[{n:'IBIT',c:'#C9A24B'},{n:'ETHA',c:'#3FA6B8'},{n:'QQQ',c:'#4F86C6'},{n:'ARKK',c:'#3E8E6E'},{n:'FSOL',c:'#8B6FC0'},{n:'ARKG',c:'#C0567E'},{n:'BOTZ',c:'#D98A4B'}];
+function drawSCurve(){
+  var cv=document.getElementById('scurve');if(!cv)return;var f=fit(cv),W=f.w,H=f.h,c=f.c;
+  var pL=42,pR=72,pT=18,pB=26,pw=W-pL-pR,ph=H-pT-pB,ceil=0.92;
+  var lg2=document.getElementById('scurveLegend');lg2.innerHTML='';
+  inst.forEach(function(it){var s=document.createElement('span');s.innerHTML='<i style="background:'+it.c+'"></i>'+it.n;lg2.appendChild(s);});
+  var par=inst.map(function(_,i){return{x0:0.20+(i/(inst.length-1))*0.46,k:10.5};});
+  var ord=par.map(function(_,i){return i;}).sort(function(a,b){return lg(1,par[b].k,par[b].x0)-lg(1,par[a].k,par[a].x0);});
+  var lt=pT+8,lb=pT+ph-8,ls=(lb-lt)/(inst.length-1),ly={};ord.forEach(function(ix,r){ly[ix]=lt+r*ls;});
+  var step=0;
+  function frame(){
+    c.clearRect(0,0,W,H);
+    c.fillStyle='rgba(201,162,75,0.06)';c.fillRect(pL+pw*0.34,pT,pw*0.32,ph);
+    c.strokeStyle='#1f3a5c';c.lineWidth=1;c.beginPath();c.moveTo(pL,pT);c.lineTo(pL,pT+ph);c.lineTo(pL+pw,pT+ph);c.stroke();
+    var tx=pL+pw*0.56;c.setLineDash([5,6]);c.strokeStyle='#C9A24B';c.globalAlpha=.5;c.beginPath();c.moveTo(tx,pT);c.lineTo(tx,pT+ph);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    c.fillStyle='#C9A24B';c.font='9px Arial';c.textAlign='center';c.fillText('TODAY',tx,pT-6);
+    var prog=Math.min(1,step/60);
+    inst.forEach(function(it,i){
+      c.beginPath();c.strokeStyle=it.c;c.lineWidth=3;c.lineCap='round';c.lineJoin='round';
+      var N=Math.max(1,Math.floor(200*prog));
+      for(var j=0;j<=N;j++){var t=(j/200),x=pL+t*pw,y=(pT+ph)-lg(t,par[i].k,par[i].x0)*ceil*ph;j===0?c.moveTo(x,y):c.lineTo(x,y);}
+      c.stroke();
+      if(prog>=1){
+        var yc=(pT+ph)-lg(1,par[i].k,par[i].x0)*ceil*ph,yl=ly[i];
+        c.strokeStyle=it.c;c.globalAlpha=.55;c.lineWidth=1.2;c.beginPath();c.moveTo(pL+pw,yc);c.lineTo(pL+pw+10,yc);c.lineTo(pL+pw+20,yl);c.lineTo(pL+pw+26,yl);c.stroke();c.globalAlpha=1;
+        c.fillStyle=it.c;c.beginPath();c.arc(pL+pw,yc,2.4,0,Math.PI*2);c.fill();
+        c.font='bold 13px Arial';c.textAlign='left';c.textBaseline='middle';c.fillText(it.n,pL+pw+30,yl);c.textBaseline='alphabetic';
+      }
+    });
+    if(step<60){step++;requestAnimationFrame(frame);}
+  }
+  frame();
+}
+
+/* ---------- Engine (rebalancing sine waves) ---------- */
+function drawEngine(){
+  var cv=document.getElementById('enginecv');if(!cv)return;var f=fit(cv),W=f.w,H=f.h,c=f.c;
+  var pL=10,pR=10,mid=H/2,pw=W-pL-pR,amp=H*0.30;
+  var step=0;
+  function frame(){
+    var prog=Math.min(1,step/60),vis=Math.floor(pw*prog);
+    c.clearRect(0,0,W,H);
+    c.strokeStyle='#1f3a5c';c.lineWidth=1;c.beginPath();c.moveTo(pL,mid);c.lineTo(W-pR,mid);c.stroke();
+    [['#C9A24B',1],['#3FA6B8',-1]].forEach(function(p){
+      c.beginPath();c.strokeStyle=p[0];c.lineWidth=2.6;c.lineCap='round';
+      for(var x=0;x<=vis;x++){var t=x/pw,y=mid-p[1]*amp*Math.sin(t*Math.PI*3)*Math.exp(-0.12*t);x===0?c.moveTo(pL+x,y):c.lineTo(pL+x,y);}
+      c.stroke();
+    });
+    if(prog>=1){
+      for(var m=1;m<=5;m++){var x=pL+(m/6)*pw;c.beginPath();c.arc(x,mid,4,0,Math.PI*2);c.fillStyle='#F4EFE3';c.fill();c.strokeStyle='#C9A24B';c.lineWidth=1.4;c.stroke();}
+    }
+    c.fillStyle='#C9A24B';c.textAlign='left';c.font='bold 10px Arial';c.fillText('DIGITAL INFRASTRUCTURE',pL,16);
+    c.fillStyle='#3FA6B8';c.textAlign='right';c.fillText('EXPONENTIAL TECHNOLOGY',W-pR,H-6);
+    if(step<60){step++;requestAnimationFrame(frame);}
+  }
+  frame();
+}
+
+/* ---------- Allocation donut ---------- */
+var alloc=[
+  {n:'BTC',s:'IBIT · iShares Bitcoin ETF',v:40,c:'#C9A24B',g:'d'},
+  {n:'ETH',s:'ETHA · iShares Ethereum ETF',v:15,c:'#4F86C6',g:'d'},
+  {n:'SOL',s:'FSOL · Fidelity Solana ETF',v:10,c:'#8B6FC0',g:'d'},
+  {n:'ARKK',s:'ARK Innovation ETF',v:8.75,c:'#3E8E6E',g:'e'},
+  {n:'QQQ',s:'Invesco Nasdaq-100 ETF',v:8.75,c:'#3FA6B8',g:'e'},
+  {n:'ARKG',s:'ARK Genomic Revolution ETF',v:8.75,c:'#C0567E',g:'e'},
+  {n:'BOTZ',s:'Global X Robotics &amp; AI ETF',v:8.75,c:'#D98A4B',g:'e'}
+];
+var donutHover=-1,donutRot=0,donutProg=0,donutRAF=null,aliRows=[],aliIdx=[];
+function donutCenterSet(big,lab,col){
+  var s6=document.getElementById('s6');if(!s6)return;
+  var b=s6.querySelector('.center .big'),l=s6.querySelector('.center .l');
+  if(b){b.textContent=big;b.style.color=col||'var(--cream)';}
+  if(l){l.textContent=lab;}
+}
+function renderDonut(){
+  var cv=document.getElementById('donut');if(!cv)return;var c=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2,rO=140,rI=88,pull=13;
+  c.clearRect(0,0,W,H);
+  var st=-Math.PI/2+donutRot;
+  alloc.forEach(function(a,i){
+    var ang=(a.v/100)*Math.PI*2*donutProg, mid=st+ang/2, off=(i===donutHover)?pull:0;
+    var ox=Math.cos(mid)*off, oy=Math.sin(mid)*off, ro=(i===donutHover)?rO+7:rO;
+    c.beginPath();c.arc(cx+ox,cy+oy,ro,st,st+ang);c.arc(cx+ox,cy+oy,rI,st+ang,st,true);c.closePath();
+    c.fillStyle=a.c;c.globalAlpha=(donutHover<0||i===donutHover)?1:0.4;c.fill();c.globalAlpha=1;
+    c.strokeStyle='#0B1D3A';c.lineWidth=2.5;c.stroke();
+    st+=(a.v/100)*Math.PI*2;
+  });
+}
+function donutFrame(){
+  if(donutProg<1)donutProg=Math.min(1,donutProg+0.028);
+  if(donutHover<0)donutRot+=0.0013;   /* gentle idle rotation, pauses on hover */
+  renderDonut();
+  donutRAF=requestAnimationFrame(donutFrame);
+}
+function donutSetHover(i){
+  donutHover=i;
+  if(i>=0)donutCenterSet(alloc[i].v+'%',alloc[i].n+' · '+(alloc[i].g==='d'?'Digital Infra':'Exponential'),alloc[i].c);
+  else donutCenterSet('65/35','Digital · Exponential','var(--cream)');
+  aliRows.forEach(function(r,k){r.classList.toggle('hot',aliIdx[k]===i);});
+  renderDonut();
+}
+function drawDonut(){
+  var L=document.getElementById('alloclist');if(!L)return;L.innerHTML='';aliRows=[];aliIdx=[];
+  var dh=document.createElement('div');dh.className='sh';dh.style.color='var(--gold)';dh.textContent='Digital Infrastructure · 65%';L.appendChild(dh);
+  var added=false;
+  alloc.forEach(function(a,i){
+    if(a.g==='e'&&!added){added=true;var eh=document.createElement('div');eh.className='sh';eh.style.color='var(--teal)';eh.textContent='Exponential Technology · 35%';L.appendChild(eh);}
+    var r=document.createElement('div');r.className='ali';r.innerHTML='<i style="background:'+a.c+'"></i><div class="nm">'+a.n+'<small>'+a.s+'</small></div><div class="pc">'+a.v+'%</div>';
+    r.addEventListener('mouseenter',function(){donutSetHover(i);});
+    r.addEventListener('mouseleave',function(){donutSetHover(-1);});
+    L.appendChild(r);aliRows.push(r);aliIdx.push(i);
+  });
+  var cv=document.getElementById('donut');
+  if(cv&&!cv._wired){
+    cv._wired=true;
+    cv.addEventListener('mousemove',function(e){
+      var rect=cv.getBoundingClientRect();
+      var x=(e.clientX-rect.left)*(cv.width/rect.width)-cv.width/2;
+      var y=(e.clientY-rect.top)*(cv.height/rect.height)-cv.height/2;
+      var d=Math.sqrt(x*x+y*y);
+      if(d<88||d>153){if(donutHover!==-1)donutSetHover(-1);return;}
+      var rel=Math.atan2(y,x)-(-Math.PI/2+donutRot);rel=((rel%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      var acc=0,hit=-1;
+      for(var i=0;i<alloc.length;i++){var sw=(alloc[i].v/100)*2*Math.PI;if(rel>=acc&&rel<acc+sw){hit=i;break;}acc+=sw;}
+      if(hit!==donutHover)donutSetHover(hit);
+    });
+    cv.addEventListener('mouseleave',function(){donutSetHover(-1);});
+  }
+  if(!donutRAF){donutProg=0;donutFrame();}
+  donutCenterSet('65/35','Digital · Exponential','var(--cream)');
+}
+
+show();
+</script>
+</body>
+</html>
