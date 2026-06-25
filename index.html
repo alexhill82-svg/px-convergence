@@ -102,7 +102,7 @@
   .ali .nm small{display:block;color:var(--muted);font-size:9px;margin-top:1px}
   .ali .pc{font-family:var(--serif);font-size:18px;color:var(--gold)}
 
-  .flow{display:flex;align-items:stretch;justify-content:center;flex:1;flex-wrap:wrap;gap:0;margin-top:6px}
+  .flow{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:0;margin-top:24px}
   .node{background:rgba(14,42,71,.5);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:5px;padding:14px;width:140px;min-height:112px;display:flex;flex-direction:column;gap:6px;cursor:default;transition:transform .2s,box-shadow .2s,border-color .2s}
   .node:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .donutwrap canvas{cursor:pointer}
@@ -190,12 +190,12 @@
       <p class="sub">A structural argument for how institutional capital should access the two compounding S-curves of the next decade — within a regulated, ETF-only certificate, governed by a UK-authorised strategy manager.</p>
       <div class="tagrow">
         <span>Issuer<b>Expand2 PCC · Guernsey</b></span>
-        <span>Structurer<b>GenTwo Pro AG</b></span>
+        <span>Platform<b>GenTwo AG</b></span>
         <span>Strategy Manager<b>Profin Partners · FCA</b></span>
         <span>Custody<b>Interactive Brokers · InCore</b></span>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 2 · THESIS -->
@@ -206,10 +206,10 @@
       <div class="grid3">
         <div class="tp"><div class="k">The Thesis</div><div class="t">Two compounding S-curves</div><div class="d">Digital monetary infrastructure and exponential technology define the next decade of institutional return — captured through seven listed ETFs.</div></div>
         <div class="tp"><div class="k">The Dispersion</div><div class="t">Each on its own curve</div><div class="d">Every constituent sits at a different point on its adoption curve. That dispersion is the rebalancing engine at the heart of the strategy.</div></div>
-        <div class="tp"><div class="k">The Wrapper</div><div class="t">Seven ETFs, one ISIN</div><div class="d">A Guernsey-issued AMC, structured via GenTwo, with daily NAV by InCore Bank AG and ETF custody at Interactive Brokers.</div></div>
+        <div class="tp"><div class="k">The Wrapper</div><div class="t">Seven ETFs, one ISIN</div><div class="d">A Guernsey-issued AMC, engineered on the GenTwo AG platform, with daily NAV by InCore Bank AG and ETF custody at Interactive Brokers.</div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 3 · S-CURVE -->
@@ -223,7 +223,7 @@
         <div class="legend" id="scurveLegend"></div>
       </div>
     </div>
-    <div class="disc"><span>Illustrative only. Not a forecast or representation of future performance.</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 4 · STRUCTURAL ARGUMENT -->
@@ -252,7 +252,7 @@
           </div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 5 · ENGINE -->
@@ -269,7 +269,7 @@
         <div class="canvasbox" style="min-height:300px"><canvas id="enginecv"></canvas></div>
       </div>
     </div>
-    <div class="disc"><span>Illustrative mechanism only. Not a forecast or representation of future performance.</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 6 · ALLOCATION -->
@@ -282,7 +282,7 @@
         <div class="alloclist" id="alloclist"></div>
       </div>
     </div>
-    <div class="disc"><span>ETF-only access · No private keys · SIPC-protected custody · Daily liquidity · T+2</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 7 · ARCHITECTURE / COUNTERPARTIES -->
@@ -293,17 +293,19 @@
       <div class="flow">
         <div class="node"><div class="k">Investors</div><div class="t">Family Offices</div><div class="d">Professional clients &amp; eligible counterparties</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">PCC Issuer</div><div class="t">Expand2 (Guernsey)</div><div class="d">Ring-fenced certificate vehicle</div></div>
+        <div class="node"><div class="k">Issuer</div><div class="t">Expand2 PCC (Guernsey)</div><div class="d">Legal certificate vehicle</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Structurer</div><div class="t">GenTwo Pro AG</div><div class="d">Product engineering &amp; issuance</div></div>
+        <div class="node"><div class="k">Platform</div><div class="t">GenTwo AG</div><div class="d">Product engineering &amp; issuance</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Strategy Mgr</div><div class="t">Profin Partners</div><div class="d">FCA-regulated · FRN 595504</div></div>
+        <div class="node"><div class="k">Strategy Manager</div><div class="t">Profin Partners Ltd</div><div class="d">FCA Regulated · FRN 595504</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Custody</div><div class="t">IBKR · InCore</div><div class="d">Execution, custody, NAV · T+2</div></div>
+        <div class="node"><div class="k">Custodian / Broker</div><div class="t">Interactive Brokers</div><div class="d">Execution &amp; custody</div></div>
+        <div class="conn"></div>
+        <div class="node"><div class="k">Paying Agent</div><div class="t">InCore Bank AG</div><div class="d">Settlement &amp; valuation (FINMA)</div></div>
       </div>
-      <div class="oversight">Profin Partners (FCA FRN 595504) as Strategy Manager · Guernsey-issued AMC via Expand2 PCC · InCore Bank AG (FINMA) Paying Agent &amp; NAV · Execution &amp; custody at Interactive Brokers · Legal counsel Edwin Coe LLP</div>
+      <div class="oversight">Legal Adviser (PDA): Edwin Coe LLP — Daniel Tunkell, Partner &nbsp;·&nbsp; Strategy Originator: Penwarne Digital Assets Ltd / Alex Hill — Strategy Engineer</div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 8 · CREDENTIALS -->
@@ -317,7 +319,7 @@
         <div class="cred"><div class="num">10,000+</div><div class="cl">Hours Market Mastery</div><div class="cd">The threshold for genuine domain expertise — achieved across digital assets, derivatives and multi-asset trading via Interactive Brokers.</div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
   <!-- 9 · NEXT STEPS -->
@@ -335,7 +337,7 @@
         <div class="min">Minimum Investment<b>USD 100,000</b></div>
       </div>
     </div>
-    <div class="disc"><span>For professional investors only (Art.19 &amp; Art.49 FPO). Capital is at risk. Not available to US persons.</span><span>ISIN CH1494954782</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
   </section>
 
 </div>
