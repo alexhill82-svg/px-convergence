@@ -5,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Penwarne Convergence Strategy — Interactive Walkthrough</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Brand tokens mirrored from www.penwarne.com */
-    --navy:#0B1D3A; --navy-90:#152844; --ink:#07152b; --gold:#C2A24E; --gold-deep:#9E7B2F; --teal:#3FA6B8; --blue:#2560AD;
-    --cream:#F4F1EA; --cream-dim:#cdd4dd; --muted:#8aa0bb; --line:#1c3354;
-    --serif:'Cormorant Garamond',Georgia,serif;
-    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --navy:#0A1B33; --navy-90:#152844; --ink:#06121f; --gold:#C9A24B; --gold-deep:#9E7B2F; --teal:#3FA6B8; --blue:#2560AD;
+    --cream:#F4EFE3; --cream-dim:#cdd4dd; --muted:#8aa0bb; --line:#1f3a5c;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:#07152b;font-family:var(--sans);overflow:hidden}
+  html,body{height:100%;background:#06121f;font-family:var(--sans);overflow:hidden}
 
   /* ---------- WhatsApp/standalone qualification gate ---------- */
   #gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;
@@ -36,7 +33,7 @@
 
   /* ---------- Stage ---------- */
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(120% 120% at 50% 0%,#11294a 0%,#0B1D3A 45%,#07152b 100%)}
+    background:radial-gradient(120% 120% at 50% 0%,#102A4D 0%,#0A1B33 45%,#06121f 100%)}
   .frame{position:relative;width:min(96vw,1280px);height:min(88vh,720px)}
   .scene{position:absolute;inset:0;padding:30px 50px 42px;display:none;grid-template-rows:auto 1fr auto}
   .scene.active{display:grid}
@@ -105,6 +102,12 @@
   .flow{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:0;margin-top:24px}
   .node{background:rgba(14,42,71,.5);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:5px;padding:14px;width:140px;min-height:112px;display:flex;flex-direction:column;gap:6px;cursor:default;transition:transform .2s,box-shadow .2s,border-color .2s}
   .node:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .node .mono{width:30px;height:30px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);color:var(--gold);font-family:var(--mono);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;letter-spacing:.03em;margin-bottom:2px}
+  .params{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-top:1px solid var(--line)}
+  .pcell{padding:14px 18px 0;border-left:1px solid var(--line)}
+  .pcell:first-child{border-left:none;padding-left:0}
+  .pk{font-family:var(--mono);letter-spacing:.16em;font-size:9px;color:var(--teal);text-transform:uppercase;margin-bottom:7px}
+  .pv{font-family:var(--serif);font-size:24px;color:var(--gold)}
   .donutwrap canvas{cursor:pointer}
   .node .k{letter-spacing:.14em;font-size:8px;color:var(--teal);text-transform:uppercase}
   .node .t{font-family:var(--serif);font-size:16px;color:var(--cream);line-height:1.08}
@@ -195,7 +198,7 @@
         <span>Custody<b>Interactive Brokers · InCore</b></span>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 01</span></div>
   </section>
 
   <!-- 2 · THESIS -->
@@ -209,7 +212,7 @@
         <div class="tp"><div class="k">The Wrapper</div><div class="t">Seven ETFs, one ISIN</div><div class="d">A Guernsey-issued AMC, engineered on the GenTwo AG platform, with daily NAV by InCore Bank AG and ETF custody at Interactive Brokers.</div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 02</span></div>
   </section>
 
   <!-- 3 · S-CURVE -->
@@ -223,7 +226,7 @@
         <div class="legend" id="scurveLegend"></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 03</span></div>
   </section>
 
   <!-- 4 · STRUCTURAL ARGUMENT -->
@@ -252,7 +255,7 @@
           </div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 04</span></div>
   </section>
 
   <!-- 5 · ENGINE -->
@@ -269,7 +272,7 @@
         <div class="canvasbox" style="min-height:300px"><canvas id="enginecv"></canvas></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 05</span></div>
   </section>
 
   <!-- 6 · ALLOCATION -->
@@ -281,8 +284,9 @@
         <div class="donutwrap"><canvas id="donut" width="320" height="320" style="width:320px;height:320px"></canvas><div class="center"><div class="big">65/35</div><div class="l">Digital · Exponential</div></div></div>
         <div class="alloclist" id="alloclist"></div>
       </div>
+      <div class="params"><div class="pcell"><div class="pk">Target Net Return</div><div class="pv">20%+</div></div><div class="pcell"><div class="pk">Minimum</div><div class="pv">USD 10,000</div></div><div class="pcell"><div class="pk">Management Fee</div><div class="pv">1.40%</div></div><div class="pcell"><div class="pk">Hurdle</div><div class="pv">1.25% pq</div></div></div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 06</span></div>
   </section>
 
   <!-- 7 · ARCHITECTURE / COUNTERPARTIES -->
@@ -291,21 +295,21 @@
     <div class="body">
       <h2><em>Architecture.</em></h2>
       <div class="flow">
-        <div class="node"><div class="k">Investors</div><div class="t">Family Offices</div><div class="d">Professional clients &amp; eligible counterparties</div></div>
+        <div class="node"><div class="mono">FO</div><div class="k">Investors</div><div class="t">Family Offices &amp; Institutional Allocators</div><div class="d">Professional clients &amp; eligible counterparties</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Issuer</div><div class="t">Expand2 PCC (Guernsey)</div><div class="d">Legal certificate vehicle</div></div>
+        <div class="node"><div class="mono">E2</div><div class="k">Issuer</div><div class="t">Expand2 PCC (Guernsey)</div><div class="d">Legal certificate vehicle</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Platform</div><div class="t">GenTwo AG</div><div class="d">Product engineering &amp; issuance</div></div>
+        <div class="node"><div class="mono">G2</div><div class="k">Platform</div><div class="t">GenTwo AG</div><div class="d">Product engineering &amp; issuance</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Strategy Manager</div><div class="t">Profin Partners Ltd</div><div class="d">FCA Regulated · FRN 595504</div></div>
+        <div class="node"><div class="mono">PP</div><div class="k">Strategy Manager</div><div class="t">Profin Partners Ltd</div><div class="d">FCA Regulated · FRN 595504</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Custodian / Broker</div><div class="t">Interactive Brokers</div><div class="d">Execution &amp; custody</div></div>
+        <div class="node"><div class="mono">IB</div><div class="k">Custodian / Broker</div><div class="t">Interactive Brokers</div><div class="d">Execution &amp; custody</div></div>
         <div class="conn"></div>
-        <div class="node"><div class="k">Paying Agent</div><div class="t">InCore Bank AG</div><div class="d">Settlement &amp; valuation (FINMA)</div></div>
+        <div class="node"><div class="mono">IC</div><div class="k">Paying Agent</div><div class="t">InCore Bank AG</div><div class="d">Settlement &amp; valuation (FINMA)</div></div>
       </div>
       <div class="oversight">Legal Adviser (PDA): Edwin Coe LLP — Daniel Tunkell, Partner &nbsp;·&nbsp; Strategy Originator: Penwarne Digital Assets Ltd / Alex Hill — Strategy Engineer</div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 07</span></div>
   </section>
 
   <!-- 8 · CREDENTIALS -->
@@ -319,7 +323,7 @@
         <div class="cred"><div class="num">10,000+</div><div class="cl">Hours Market Mastery</div><div class="cd">The threshold for genuine domain expertise — achieved across digital assets, derivatives and multi-asset trading via Interactive Brokers.</div></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 08</span></div>
   </section>
 
   <!-- 9 · NEXT STEPS -->
@@ -330,14 +334,14 @@
       <div class="steps">
         <div class="step"><div class="sn">01 — Review</div><div class="st">The IC Briefing Pack</div><div class="sd">Information Memorandum and full subscription documentation.</div></div>
         <div class="step"><div class="sn">02 — Due Diligence</div><div class="st">Introductory Call</div><div class="sd">A walk-through with the Penwarne Digital Assets strategy team.</div></div>
-        <div class="step"><div class="sn">03 — Subscribe</div><div class="st">KYC / AML via Edwin Coe LLP</div><div class="sd">Complete onboarding. Minimum USD 100,000.</div></div>
+        <div class="step"><div class="sn">03 — Subscribe</div><div class="st">KYC / AML via Edwin Coe LLP</div><div class="sd">Complete onboarding. Minimum USD 10,000.</div></div>
       </div>
       <div class="contact">
         <div class="who">Alexander Hill<small>Director &amp; Strategy Engineer · Penwarne Digital Assets Ltd</small><span class="email">investments@penwarne.com</span></div>
-        <div class="min">Minimum Investment<b>USD 100,000</b></div>
+        <div class="min">Minimum Investment<b>USD 10,000</b></div>
       </div>
     </div>
-    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential</span></div>
+    <div class="disc"><span>Professional Clients &amp; Eligible Counterparties Only · Capital at Risk · Past performance (incl. backtested) is not a reliable indicator of future results</span><span>Penwarne Digital Assets Ltd · Confidential · 09</span></div>
   </section>
 
 </div>
